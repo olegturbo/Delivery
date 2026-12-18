@@ -1,10 +1,20 @@
-    {
-    "message": "Aducem orice marfa in Moldova de peste hotare",
-    "minPrice": 100,
-    "currencyRates": {
-        "USD": 16.7,
-        "EUR": 20
-    },
-    "phone": "+373 (60)-00-000",
-    "phoneInfo": "Apelurile gratuite in MD"
-    }
+{
+  "message": "Aducem orice marfă în Moldova de peste hotare",
+  "minPrice": 100,
+  "currencyRates": {
+    "USD": 16.7,
+    "EUR": 20
+  },
+  "phone": "+373 60 000 000",
+  "phoneHref": "+37360000000",
+  "phoneInfo": "Apelurile gratuite în MD",
+  "pricing": {
+    "basePrice": 100,
+    "volumetricDivider": 5,
+    "regions": [
+      { "id": "usa", "name": "SUA", "pricePerKg": 180 },
+      { "id": "europe", "name": "Europa", "pricePerKg": 90 },
+      { "id": "asia", "name": "Asia", "pricePerKg": 140 }
+    ]
+  }
+}

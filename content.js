@@ -1,294 +1,172 @@
-// ============HEADER=============================
-const wrapper = document.querySelector('.wrapper');
+// Builds the header, the hero and the delivery calculator.
+// All texts and prices come from headerText.json and deliveryInfo.json.
 
-// Creare header
-const header = document.createElement('header');
-header.className = 'header';
+const headerRoot = document.getElementById("header-root");
+const main = document.getElementById("main");
 
-// Containerul din dreapta header
-const headerInnerRight = document.createElement('div');
-headerInnerRight.className = 'header__inner-right';
-
-// Figure cu logo-ul
-const figure = document.createElement('figure');
-figure.className = 'right-caption';
-
-const imgLogo = document.createElement('img');
-imgLogo.src = 'img/logo.svg';
-imgLogo.alt = 'logo';
-
-const figcaption = document.createElement('figcaption');
-figcaption.className = 'description-logo';
-figcaption.textContent = 'FromBoard Delivery';
-
-figure.appendChild(imgLogo);
-figure.appendChild(figcaption);
-
-// Navigația
-const nav = document.createElement('nav');
-nav.className = 'navbar';
-
-const linksData = [
-  { href: '#calculare', text: 'Calculator' },
-  { href: '#Despre', text: 'Despre' },
-  { href: '#garantie', text: 'Garantie' },
-  { href: '#recenzii', text: 'Recenzii' }
+const navLinks = [
+  { href: "#calculare", text: "Calculator" },
+  { href: "#despre", text: "Despre" },
+  { href: "#garantie", text: "Garanții" },
+  { href: "#recenzii", text: "Recenzii" },
 ];
 
-linksData.forEach(linkInfo => {
-  const a = document.createElement('a');
-  a.className = 'navigation';
-  a.href = linkInfo.href;
-  a.textContent = linkInfo.text;
-  nav.appendChild(a);
-});
-
-headerInnerRight.appendChild(figure);
-headerInnerRight.appendChild(nav);
-
-// Containerul din stânga header
-const headerContainerLeft = document.createElement('div');
-headerContainerLeft.className = 'header__container-left';
-
-const headerInnerLeft = document.createElement('div');
-headerInnerLeft.className = 'header__inner-left';
-
-const deliveryInfo = {
-  message: "Aducem orice marfa in Moldova de peste hotare",
-  minPrice: 100,
-  currencyRates: {
-    USD: 16.7,
-    EUR: 20
-  },
-  phone: "+373 (60)-00-000",
-  phoneInfo: "Apelurile gratuite in MD"
+const loadJson = async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  return response.json();
 };
 
-// Creezi elementul pentru info marfa
-const pInfoMarfa = document.createElement('p');
-pInfoMarfa.className = 'info-marfa';
-pInfoMarfa.innerHTML = `${deliveryInfo.message}<br>
-Pretul incepe de la ${deliveryInfo.minPrice} de lei pe comanda<br>
-1 $ = ${deliveryInfo.currencyRates.USD} MDL | 1 € = ${deliveryInfo.currencyRates.EUR} MDL
-<span class="delimiter"></span>`;
+const formatMdl = (value) =>
+  new Intl.NumberFormat("ro-MD", { maximumFractionDigits: 0 }).format(value);
 
+// ============ HEADER ============
+const renderHeader = (info) => {
+  const links = navLinks
+    .map(({ href, text }) => `<a class="navigation" href="${href}">${text}</a>`)
+    .join("");
 
-// Creezi elementul pentru telefon
-const pPhone = document.createElement('p');
-pPhone.className = 'phone';
-pPhone.innerHTML = `<strong class="strong">${deliveryInfo.phone}</strong><br>${deliveryInfo.phoneInfo}`;
+  headerRoot.innerHTML = `
+    <header class="header">
+      <div class="header__inner-right">
+        <a href="#" class="right-caption logo-link">
+          <img src="img/logo.svg" alt="" width="50" height="74">
+          <span class="description-logo">FromBoard Delivery</span>
+        </a>
+        <button type="button" class="menu-toggle" aria-label="Meniu" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+        </button>
+        <nav class="navbar" id="main-nav" aria-label="Meniul principal">${links}</nav>
+      </div>
 
+      <div class="header__container-left">
+        <div class="header__inner-left">
+          <p class="info-marfa">
+            ${info.message}<br>
+            Prețul începe de la ${info.minPrice} lei pe comandă<br>
+            1 $ = ${info.currencyRates.USD} MDL | 1 € = ${info.currencyRates.EUR} MDL
+          </p>
+          <span class="delimiter" aria-hidden="true"></span>
+          <p class="phone">
+            <a class="strong" href="tel:${info.phoneHref}">${info.phone}</a>
+            ${info.phoneInfo}
+          </p>
+        </div>
+        <a href="#contact" class="btn btn-request">Lasă o cerere</a>
+      </div>
+    </header>`;
 
-headerInnerLeft.appendChild(pInfoMarfa);
-headerInnerLeft.appendChild(pPhone);
+  const toggle = headerRoot.querySelector(".menu-toggle");
+  const nav = headerRoot.querySelector(".navbar");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav.addEventListener("click", (e) => {
+    if (e.target.matches("a")) {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
 
-const containerBtn = document.createElement('div');
-containerBtn.className = 'container-btn';
+  // "Lasă o cerere" scrolls to the question form and puts the cursor in it
+  headerRoot.querySelector(".btn-request").addEventListener("click", () => {
+    setTimeout(() => document.querySelector('#question-form [name="name"]').focus(), 400);
+  });
+};
 
-const btn = document.createElement('button');
-btn.className = 'btn';
-btn.textContent = 'Lasă o cerere';
+// ============ HERO + CALCULATOR ============
+const renderHero = (texts) => {
+  const hero = document.createElement("div");
+  hero.className = "main__inner-one";
+  hero.innerHTML = `
+    <section class="main__inner-left">
+      <h1 class="title">${texts.title}</h1>
+      <p class="subtext">${texts.subtext}</p>
+      <img class="hero-img" src="img/hero.jpg" alt="Curier care ambalează un colet" width="756" height="352">
+    </section>
 
-containerBtn.appendChild(btn);
+    <section id="calculare" class="main__inner-right">
+      <div class="calculator-card">
+        <h2 class="title-calculator">Calculatorul livrării</h2>
+        <p class="subtext-calculator">Calculează cât va costa expedierea achiziției tale din străinătate</p>
 
-headerContainerLeft.appendChild(headerInnerLeft);
-headerContainerLeft.appendChild(containerBtn);
+        <form class="form" id="calculator-form" novalidate>
+          <input class="input input-wide" type="text" name="name" placeholder="Nume" aria-label="Nume" autocomplete="name">
+          <div class="form-container">
+            <input class="input" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email">
+            <select class="input" name="region" aria-label="De unde cumperi" required>
+              <option value="">De unde cumperi?</option>
+            </select>
+            <input class="input" type="tel" name="phone" placeholder="Telefon" aria-label="Telefon" autocomplete="tel">
+            <input class="input" type="text" name="city" placeholder="Orașul de livrare în MD" aria-label="Orașul de livrare">
+            <input class="input" type="number" name="weight" placeholder="Greutate, kg" aria-label="Greutate, kg" min="0.1" step="0.1" required>
+            <input class="input" type="number" name="volume" placeholder="Volumul coletului, litri" aria-label="Volumul coletului, litri" min="0" step="1">
+          </div>
+          <button type="submit" class="btn btn-calculator">Calculează costul</button>
+        </form>
+        <p class="calculator-result" id="calculator-result" role="status"></p>
+      </div>
+    </section>`;
 
-header.appendChild(headerInnerRight);
-header.appendChild(headerContainerLeft);
+  main.prepend(hero);
+};
 
+const setupCalculator = (pricing, rates) => {
+  const form = document.getElementById("calculator-form");
+  const result = document.getElementById("calculator-result");
+  const select = form.elements.region;
 
-btn.addEventListener('click', () => {
-  if (!containerBtn.querySelector('.mesaj-trimis')) {
-    const mesaj = document.createElement('p');
-    mesaj.className = 'mesaj-trimis';
-    mesaj.textContent = 'Cererea a fost trimisă cu succes!';
+  pricing.regions.forEach((region) => {
+    select.add(new Option(`${region.name} — ${region.pricePerKg} lei/kg`, region.id));
+  });
 
-    mesaj.style.color = 'green';
-    mesaj.style.fontWeight = '400';
-    mesaj.style.paddingRight = '35px';
-    mesaj.style.fontFamily = 'Inter,sans-serif';
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    result.className = "calculator-result";
 
-    containerBtn.appendChild(mesaj);
+    const region = pricing.regions.find((r) => r.id === select.value);
+    const weight = parseFloat(form.elements.weight.value);
+    const volume = parseFloat(form.elements.volume.value) || 0;
+
+    if (!region) {
+      result.classList.add("is-error");
+      result.textContent = "Alegeți de unde cumpărați.";
+      return;
+    }
+    if (!(weight > 0)) {
+      result.classList.add("is-error");
+      result.textContent = "Introduceți greutatea corectă.";
+      return;
+    }
+
+    // Couriers charge by the bigger of the real and the volumetric weight
+    const volumetricWeight = volume / pricing.volumetricDivider;
+    const chargedWeight = Math.max(weight, volumetricWeight);
+    const total = pricing.basePrice + chargedWeight * region.pricePerKg;
+    const name = form.elements.name.value.trim();
+
+    result.classList.add("is-success");
+    result.innerHTML = `${name ? `${name}, costul` : "Costul"} estimativ: <strong>${formatMdl(total)} MDL</strong>
+      (≈ ${(total / rates.USD).toFixed(0)} $)<br>
+      <small>Greutate taxată: ${chargedWeight.toFixed(1)} kg · ${region.name}</small>`;
+  });
+};
+
+const initContent = async () => {
+  try {
+    const [texts, info] = await Promise.all([
+      loadJson("./headerText.json"),
+      loadJson("./deliveryInfo.json"),
+    ]);
+    renderHeader(info);
+    renderHero(texts);
+    setupCalculator(info.pricing, info.currencyRates);
+  } catch (err) {
+    console.error("Nu am putut încărca datele:", err);
+    headerRoot.innerHTML =
+      '<p class="load-error">Nu am putut încărca datele site-ului. Reîncărcați pagina.</p>';
   }
-});
+};
 
-
-
-// Inserează headerul înainte de primul copil al .wrapper (dacă vrei să păstrezi ordinea)
-wrapper.insertBefore(header, wrapper.firstChild);
-
-// ================== SELECTARE WRAPPER CORECT ==================
-const wrappers = document.querySelectorAll('.wrapper');
-const mainWrapper = wrappers[1]; // al doilea wrapper
-
-
-// ================== MAIN INNER ONE ==================
-const mainInnerOne = document.createElement('div');
-mainInnerOne.className = 'main__inner-one';
-
-
-// ================= LEFT SIDE =================
-const sectionLeft = document.createElement('section');
-sectionLeft.className = 'main__inner-left';
-
-const title = document.createElement('h1');
-title.className = 'title';
-
-const subtext = document.createElement('h3');
-subtext.className = 'subtext';
-
-fetch('./headerText.json')
-  .then(res => res.json())
-  .then(data => {
-    title.innerHTML = data.title;
-    subtext.innerHTML = data.subtext;
-  })
-  .catch(err => console.error("Eroare JSON:", err));
-
-const imgRectangle = document.createElement('img');
-imgRectangle.className = 'img-rectlange';
-imgRectangle.src = 'img/Rectangle.png';
-imgRectangle.alt = 'Rectangle';
-
-sectionLeft.append(title, subtext, imgRectangle);
-
-
-// ================= RIGHT SIDE (CALCULATOR) =================
-const sectionRight = document.createElement('section');
-sectionRight.id = 'calculare';
-sectionRight.className = 'main__inner-right';
-
-const border = document.createElement('div');
-border.className = 'border';
-
-const titleCalculator = document.createElement('h3');
-titleCalculator.className = 'title-calculator';
-titleCalculator.textContent = 'Calculatorul livrarii';
-
-const subtextCalculator = document.createElement('p');
-subtextCalculator.className = 'subtext-calculator';
-subtextCalculator.innerHTML = `
-Calculează cât va costa expedierea achiziției <br>
-tale din străinătate
-`;
-
-const form = document.createElement('form');
-form.className = 'form';
-
-
-// ========== INPUT NUME ==========
-const inputName = document.createElement('input');
-inputName.type = 'text';
-inputName.name = 'name';
-inputName.placeholder = 'Nume';
-inputName.className = 'text';
-
-form.appendChild(inputName);
-
-
-// ========== CONTAINER COLOANE ==========
-const formContainer = document.createElement('div');
-formContainer.className = 'form-container';
-
-const colOne = document.createElement('div');
-colOne.className = 'colone-one';
-
-const colTwo = document.createElement('div');
-colTwo.className = 'colone-two';
-
-// INPUTURI STÂNGA
-const inputsLeft = [
-  { type: 'email', name: 'email', placeholder: 'Email' },
-  { type: 'text', name: 'telefon', placeholder: 'Telefon' },
-  { type: 'number', name: 'suprafata', placeholder: 'Suprafață totală, m²' },
-  { type: 'number', name: 'greutate', placeholder: 'Greutate, kg' }
-];
-
-inputsLeft.forEach(data => {
-  const input = document.createElement('input');
-  input.type = data.type;
-  input.name = data.name;
-  input.placeholder = data.placeholder;
-  input.className = 'input';
-  colOne.appendChild(input);
-});
-
-// INPUTURI DREAPTA
-const inputsRight = [
-  { name: 'tara', placeholder: 'Țara de achiziție' },
-  { name: 'oras_cumparare', placeholder: 'Orașul de cumpărare' },
-  { name: 'zona_livrare', placeholder: 'Zona de livrare' },
-  { name: 'oras_livrare', placeholder: 'Orașul de livrare' }
-];
-
-inputsRight.forEach(data => {
-  const input = document.createElement('input');
-  input.type = 'text';
-  input.name = data.name;
-  input.placeholder = data.placeholder;
-  input.className = 'input';
-  colTwo.appendChild(input);
-});
-
-formContainer.append(colOne, colTwo);
-form.appendChild(formContainer);
-
-
-// ================= BUTON =================
-const btnCalculator = document.createElement('button');
-btnCalculator.type = 'button';
-btnCalculator.className = 'btn btn-calculator';
-btnCalculator.textContent = 'Comanda o calculare';
-
-
-// ================= REZULTAT =================
-const result = document.createElement('div');
-result.className = 'calculator-result';
-result.style.marginTop = '15px';
-result.style.paddingLeft = "35px";
-result.style.fontWeight = 'bold';
-
-
-// ================= LOGICA CALCULATOR =================
-btnCalculator.addEventListener('click', () => {
-
-  const greutate = parseFloat(form.querySelector('[name="greutate"]').value) || 0;
-  const suprafata = parseFloat(form.querySelector('[name="suprafata"]').value) || 0;
-
-  if (greutate <= 0) {
-    result.style.fontFamily = 'Inter,sans-serif';
-    result.textContent = "Introduceți greutatea corectă!";
-    result.style.color = "red";
-    return;
-  }
-
-  // FORMULA EXEMPLU:
-  // 100 lei bază + 50 lei/kg + 20 lei/m²
-  const basePrice = 100;
-  const pricePerKg = 50;
-  const pricePerM2 = 20;
-
-  const total = basePrice + (greutate * pricePerKg) + (suprafata * pricePerM2);
-
-  result.style.fontFamily = 'Inter,sans-serif';
-  result.style.color = "green";
-  result.textContent = `Cost estimativ livrare: ${total.toFixed(2)} MDL`;
-});
-
-
-// ================= ASAMBLARE =================
-border.append(
-  titleCalculator,
-  subtextCalculator,
-  form,
-  btnCalculator,
-  result
-);
-
-sectionRight.appendChild(border);
-
-mainInnerOne.append(sectionLeft, sectionRight);
-
-// INSERARE ÎN WRAPPER CORECT
-mainWrapper.insertBefore(mainInnerOne, mainWrapper.firstChild);
+initContent();

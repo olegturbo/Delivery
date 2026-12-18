@@ -1,205 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delivery</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="normalize.css">
+    <meta name="description"
+        content="FromBoard Delivery — livrarea cumpărăturilor din SUA, Europa și Asia în Moldova. Calculator de cost online.">
+    <title>FromBoard Delivery — livrare din SUA, Europa și Asia în Moldova</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bungee+Spice&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
         rel="stylesheet">
+    <!-- normalize first, then our own styles, so ours win -->
+    <link rel="stylesheet" href="normalize.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="wrapper">
-    </div>
-    <!-- //////////////////////////////// -->
-    <div class="wrapper">
-        <!-- //////////////////////////////// -->
-        <div class="main__inner-two">
-            <section id="Despre" class="section-avantaje">
-                <h2 class="title__section-two">Avantajele noastre</h2>
-                <div class="container-img">
+    <!-- The header is built by content.js -->
+    <div class="wrapper" id="header-root"></div>
 
-                    <figure class="position-icon">
-                        <img src="img/Icon _ Board.svg" alt="Icon _ Board">
-                        <figcaption class="icon-description"><strong class="icon-title">Valoarea
-                                încărcăturii</strong><br>
-                            Ne ocupăm de toate formalitățile și documentele aferente vămuirii mărfurilor.
-                        </figcaption>
-                    </figure>
+    <main class="wrapper" id="main">
+        <!-- The hero and the calculator are built by content.js -->
 
-                    <figure class="position-icon">
-                        <img src="img/Icon _ Package.svg" alt="Icon _ Package.svg">
-                        <figcaption class="icon-description"><strong class="icon-title">
-                                Ambalare de încredere</strong><br>
-                            Toate articolele sunt ambalate de specialiștii noștri cu o atenție deosebită
-                            la detalii.
-                        </figcaption>
-                    </figure>
+        <section id="despre" class="section-avantaje">
+            <h2 class="section-title">Avantajele noastre</h2>
+            <div class="container-img">
 
-                    <figure class="position-icon">
-                        <img src="img/Icon _ Delivery.svg" alt="Icon _ Delivery.svg">
-                        <figcaption class="icon-description"><strong class="icon-title">Rapid și
-                                profitabil</strong><br>
-                            Oferim livrare rapidă și accesibilă, astfel încât să vă puteți bucura de cumpărături cât
-                            mai curând posibil.
-                        </figcaption>
-                    </figure>
+                <figure class="position-icon">
+                    <img src="img/icon-board.svg" alt="" width="80" height="80">
+                    <figcaption class="icon-description"><strong class="icon-title">Valoarea
+                            încărcăturii</strong>
+                        Ne ocupăm de toate formalitățile și documentele aferente vămuirii mărfurilor.
+                    </figcaption>
+                </figure>
 
-                    <figure class="position-icon">
-                        <img src="img/Icon _ best support.svg" alt="Icon _ best support.svg">
-                        <figcaption class="icon-description"><strong class="icon-title">
-                                Serviciu convenabil</strong><br>
-                            Ne străduim să facem procesul de livrare cât mai convenabil posibil pentru
-                            dumneavoastră, astfel încât experiența dumneavoastră să fie plăcută și fără probleme.
-                        </figcaption>
-                    </figure>
+                <figure class="position-icon">
+                    <img src="img/icon-package.svg" alt="" width="80" height="80">
+                    <figcaption class="icon-description"><strong class="icon-title">Ambalare de
+                            încredere</strong>
+                        Toate articolele sunt ambalate de specialiștii noștri cu o atenție deosebită
+                        la detalii.
+                    </figcaption>
+                </figure>
 
-                    <figure class="position-icon">
-                        <img src="img/Icon _ clear info.svg" alt="Icon _ clear info">
-                        <figcaption class="icon-description"><strong class="icon-title">Transparența
-                                muncii</strong><br>
-                            Oferim control complet asupra fiecărei etape a livrării, din momentul plasării comenzii
-                            până în momentul în care aceasta ajunge la destinație
-                        </figcaption>
-                    </figure>
+                <figure class="position-icon">
+                    <img src="img/icon-delivery.svg" alt="" width="80" height="80">
+                    <figcaption class="icon-description"><strong class="icon-title">Rapid și
+                            profitabil</strong>
+                        Oferim livrare rapidă și accesibilă, astfel încât să vă puteți bucura de cumpărături cât
+                        mai curând posibil.
+                    </figcaption>
+                </figure>
 
-                    <figure class="position-icon">
-                        <img src="img/Icon _ garantee.svg" alt="Icon _ garantee">
-                        <figcaption class="icon-description"><strong class="icon-title">
-                                Asigurare de marfă</strong><br>
-                            Asigurarea noastră oferă protecție și acoperire completă pentru aproape toate situațiile
-                            neplăcute și neașteptate.
-                        </figcaption>
-                    </figure>
-                </div>
-            </section>
-        </div>
-        <div class="main__inner-three">
-            <section id="garantie" class="garantiile_noastre">
-                <h2 class="title-three">Garanții de calitate</h2>
-                <p class="subtitle-three">Garanțiile noastre de calitate includ o gamă completă de documente
-                    necesare pentru importul <br> și
-                    exportul de mărfuri, precum și pentru afaceri de succes pe piața globală. <br>
-                    Vă oferim fiabilitate și încredere.</p>
-                <div class="container__img-three">
-                    <figure>
-                        <img src="img/Garantie1.png" alt="Garantie1" class="popup-img">
-                        <figcaption class="description__three">
-                            Certificat de înregistrare în Federația Rusă</figcaption>
-                    </figure>
+                <figure class="position-icon">
+                    <img src="img/icon-support.svg" alt="" width="80" height="80">
+                    <figcaption class="icon-description"><strong class="icon-title">Serviciu
+                            convenabil</strong>
+                        Ne străduim să facem procesul de livrare cât mai convenabil posibil pentru
+                        dumneavoastră, astfel încât experiența să fie plăcută și fără probleme.
+                    </figcaption>
+                </figure>
 
-                    <figure>
-                        <img src="img/Garantie2.png" alt="Garantie2" class="popup-img">
-                        <figcaption class="description__three">Certificat de înregistrare în Statele Unite
-                        </figcaption>
-                    </figure>
+                <figure class="position-icon">
+                    <img src="img/icon-info.svg" alt="" width="80" height="80">
+                    <figcaption class="icon-description"><strong class="icon-title">Transparența
+                            muncii</strong>
+                        Oferim control complet asupra fiecărei etape a livrării, din momentul plasării comenzii
+                        până în momentul în care aceasta ajunge la destinație.
+                    </figcaption>
+                </figure>
 
-                    <figure>
-                        <img src="img/Garantie3.png" alt="Garantie3" class="popup-img">
-                        <figcaption class="description__three">Servicii rapide</figcaption>
-                    </figure>
-
-                    <figure>
-                        <img src="img/Garantie4.png" alt="Garantie4" class="popup-img">
-                        <figcaption class="description__three">Satisfacție garantată</figcaption>
-                    </figure>
-                    <button class="btn btn-garant">Afișați mai multe documente</button>
-                </div>
-                <!-- Popup (modal) -->
-                <div id="popup" class="popup">
-                    <span class="popup-close">&times;</span>
-                    <img class="popup-content" id="popup-img">
-                    <div id="popup-caption"></div>
-                </div>
-            </section>
-        </div>
-        <div class="slider__container">
-            <section id="recenzii" class="slider">
-                <h2 class="feedback">
-                    Recenzii
-                </h2>
-                <div class="container-slider">
-                    <img class="arrow-left" src="img/Vector.svg" alt="Vector">
-                    <div class="review-one">
-                        <p class="description-review">Am comandat cel mai recent iPhone din SUA prin intermediul
-                            serviciului dumneavoastră, iar
-                            livrarea a fost rapidă și fără probleme. Garanțiile de calitate și ambalajul fiabil au
-                            făcut
-                            ca experiența mea de cumpărare să fie incredibil de pozitivă.</p>
-                        <figure class="position-name">
-                            <img class="position-figure" src="img/Icon _ Quotes.svg" alt="Icon _ Quotes">
-                            <figcaption class="name-review">Ana</figcaption>
-                        </figure>
-                    </div>
-
-                    <div class="review-one">
-                        <p class="description-review">De câțiva ani comand haine de firmă din Franța prin
-                            intermediul serviciului dumneavoastră
-                            și nu m-a dezamăgit niciodată. Este important să aveți o companie de încredere care să
-                            se ocupe de comanda dumneavoastră </p>
-                        <figure class="position-name">
-                            <img class="position-figure" src="img/Icon _ Quotes.svg" alt="Icon _ Quotes">
-                            <figcaption class="name-review">Alex</figcaption>
-                        </figure>
-                    </div>
-                    <img class="arrow-right" src="img/Vector2.svg" alt="Vector2">
-                </div>
-            </section>
-        </div>
-        <section class="feedback-container">
-            <div class="feedback-inner">
-                <div class="form-container-two">
-                    <form>
-                        <h2 class="feedback-title">Mai ai întrebări?</h2>
-                        <div class="form-grid">
-                            <input type="text" placeholder="Numele" required />
-                            <input type="email" placeholder="Email" required />
-                            <input type="tel" placeholder="Telefonul" />
-                            <input type="text" placeholder="Tema întrebării " />
-                        </div>
-                        <textarea placeholder="Mesajul..." required></textarea>
-                        <button type="submit" class="btn">Lasa o recenzie</button>
-                    </form>
-                </div>
-
+                <figure class="position-icon">
+                    <img src="img/icon-guarantee.svg" alt="" width="80" height="80">
+                    <figcaption class="icon-description"><strong class="icon-title">Asigurare de
+                            marfă</strong>
+                        Asigurarea noastră oferă protecție și acoperire completă pentru aproape toate situațiile
+                        neplăcute și neașteptate.
+                    </figcaption>
+                </figure>
             </div>
         </section>
-    </div>
-    </main>
-    <footer class="footer">
-        <div class="wrapper">
-            <div class="container__footer-one">
-                <div class="logo-footer">
-                    <figure class="right-caption">
-                        <img src="img/logo.svg" alt="logo">
-                        <figcaption class="description-logo-footer">FromBoard Delivery</figcaption>
-                    </figure>
+
+        <section id="garantie" class="garantiile_noastre">
+            <h2 class="section-title">Garanții de calitate</h2>
+            <p class="subtitle-three">Garanțiile noastre de calitate includ o gamă completă de documente
+                necesare pentru importul și exportul de mărfuri, precum și pentru afaceri de succes pe piața
+                globală. Vă oferim fiabilitate și încredere.</p>
+            <div class="container__img-three">
+                <figure>
+                    <img src="img/Garantie1.png" alt="Certificat de înregistrare în Federația Rusă"
+                        class="popup-img" width="366" height="375" loading="lazy">
+                    <figcaption class="description__three">Certificat de înregistrare în Federația Rusă
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="img/Garantie2.png" alt="Certificat de înregistrare în Statele Unite"
+                        class="popup-img" width="366" height="375" loading="lazy">
+                    <figcaption class="description__three">Certificat de înregistrare în Statele Unite
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="img/Garantie3.png" alt="Document: servicii rapide" class="popup-img" width="366"
+                        height="375" loading="lazy">
+                    <figcaption class="description__three">Servicii rapide</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="img/Garantie4.png" alt="Document: satisfacție garantată" class="popup-img"
+                        width="366" height="375" loading="lazy">
+                    <figcaption class="description__three">Satisfacție garantată</figcaption>
+                </figure>
+            </div>
+            <button type="button" class="btn btn-garant" id="open-documents">Vezi documentele mărite</button>
+
+            <!-- Popup (modal) with all documents -->
+            <div id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Documente" hidden>
+                <button type="button" class="popup-close" aria-label="Închide">&times;</button>
+                <button type="button" class="popup-nav popup-prev" aria-label="Documentul anterior">&#8249;</button>
+                <figure class="popup-figure">
+                    <img class="popup-content" id="popup-img" alt="">
+                    <figcaption id="popup-caption"></figcaption>
+                </figure>
+                <button type="button" class="popup-nav popup-next" aria-label="Documentul următor">&#8250;</button>
+            </div>
+        </section>
+
+        <section id="recenzii" class="slider">
+            <h2 class="section-title">Recenzii</h2>
+            <div class="container-slider">
+                <button type="button" class="slider-arrow arrow-left" aria-label="Recenzia anterioară">
+                    <img src="img/arrow-left.svg" alt="" width="44" height="44">
+                </button>
+                <div class="slider-viewport">
+                    <!-- Reviews come from reviews.json -->
+                    <div class="slider-track" id="reviews"></div>
                 </div>
-                <nav class="navbar-footer">
-                    <a class="navigation-footer" href="#calculare">Calculator</a>
-                    <a class="navigation-footer" href="#Despre">Despre</a>
-                    <a class="navigation-footer" href="#garantie">Garantie</a>
-                    <a class="navigation-footer" href="#recenzii">Recenzii</a>
-                </nav>
-                <p class="phone-footer"><strong class="strong-footer">+373 (60)-00-000 </strong><br>Apelurile gratuite
-                    in MD
-                </p>
+                <button type="button" class="slider-arrow arrow-right" aria-label="Recenzia următoare">
+                    <img src="img/arrow-right.svg" alt="" width="44" height="44">
+                </button>
             </div>
-            <div class="container__footer-two">
+            <div class="slider-dots" id="slider-dots"></div>
+        </section>
+
+        <section id="contact" class="feedback-container">
+            <div class="form-container-two">
+                <form id="question-form" novalidate>
+                    <h2 class="feedback-title">Mai ai întrebări?</h2>
+                    <p class="feedback-subtitle">Lasă datele tale și te sunăm noi în cel mult o zi lucrătoare.</p>
+                    <div class="form-grid">
+                        <input type="text" name="name" placeholder="Numele" aria-label="Numele" autocomplete="name"
+                            required minlength="2">
+                        <input type="email" name="email" placeholder="Email" aria-label="Email"
+                            autocomplete="email" required>
+                        <input type="tel" name="phone" placeholder="Telefonul" aria-label="Telefonul"
+                            autocomplete="tel" pattern="[0-9 +\(\)\-]{6,20}">
+                        <input type="text" name="topic" placeholder="Tema întrebării" aria-label="Tema întrebării">
+                    </div>
+                    <textarea name="message" placeholder="Mesajul..." aria-label="Mesajul" required></textarea>
+                    <button type="submit" class="btn">Trimite întrebarea</button>
+                    <p class="form-status" id="question-status" role="status"></p>
+                </form>
             </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrapper container__footer-one">
+            <a href="#" class="right-caption logo-link">
+                <img src="img/logo.svg" alt="" width="50" height="74">
+                <span class="description-logo-footer">FromBoard Delivery</span>
+            </a>
+            <nav class="navbar-footer" aria-label="Meniul din subsol">
+                <a class="navigation-footer" href="#calculare">Calculator</a>
+                <a class="navigation-footer" href="#despre">Despre</a>
+                <a class="navigation-footer" href="#garantie">Garanții</a>
+                <a class="navigation-footer" href="#recenzii">Recenzii</a>
+            </nav>
+            <p class="phone-footer"><a class="strong-footer" href="tel:+37360000000">+373 60 000 000</a>
+                Apelurile gratuite în MD</p>
         </div>
+        <p class="wrapper copyright">© 2026 FromBoard Delivery · Proiect demonstrativ creat de Oleg Botnari</p>
     </footer>
+
     <script src="content.js"></script>
     <script src="script.js"></script>
-</body>
-
-</html>
 </body>
 
 </html>
